@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shubham Sangwan - DevOps Engineer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Black & White Theme with Colorful Accents */
+            --bg-dark: #0a0a0a;
+            --bg-darker: #000000;
+            --bg-card: #1a1a1a;
+            --bg-card-hover: #242424;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --text-muted: #666666;
+            --border: #2a2a2a;
+            --border-hover: #404040;
+            
+            /* Colorful Icons/Accents */
+            --icon-blue: #3b82f6;
+            --icon-cyan: #06b6d4;
+            --icon-green: #10b981;
+            --icon-purple: #8b5cf6;
+            --icon-orange: #f97316;
+            --icon-pink: #ec4899;
+            --icon-yellow: #fbbf24;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-darker);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Subtle grid background */
+        .grid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(180deg, var(--bg-darker) 0%, var(--bg-dark) 100%);
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+            padding: 2rem;
+            max-width: 1000px;
+        }
+
+        /* Status Badge */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--icon-green);
+            color: var(--icon-green);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            animation: slideDown 1s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--icon-green);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        /* Photo */
+        .photo-container {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 2rem;
+            position: relative;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--icon-blue), var(--icon-purple), var(--icon-cyan));
+            padding: 4px;
+        }
+
+        @keyframes rotate-border {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .photo-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: var(--bg-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .photo-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-placeholder {
+            font-size: 4rem;
+            font-weight: bold;
+            color: var(--text-primary);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .hero .tagline {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        /* Terminal */
+        .terminal {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 2rem auto;
+            max-width: 700px;
+            text-align: left;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+        }
+
+        .terminal-header {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .terminal-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .terminal-dot:nth-child(1) { background: #ef4444; }
+        .terminal-dot:nth-child(2) { background: #fbbf24; }
+        .terminal-dot:nth-child(3) { background: #10b981; }
+
+        .terminal-line {
+            color: var(--text-secondary);
+            margin: 0.5rem 0;
+        }
+
+        .terminal-line .prompt {
+            color: var(--icon-cyan);
+        }
+
+        .terminal-line .success {
+            color: var(--icon-green);
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255,255,255,0.05);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--text-primary);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Buttons */
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--text-primary);
+            color: var(--bg-darker);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255,255,255,0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--text-primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--text-primary);
+            color: var(--bg-darker);
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: var(--text-primary);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        /* Pipeline Flow */
+        .pipeline-flow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+
+        .pipeline-stage {
+            flex: 1;
+            min-width: 120px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .pipeline-stage::after {
+            content: '→';
+            position: absolute;
+            right: -1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+            color: var(--text-muted);
+        }
+
+        .pipeline-stage:last-child::after {
+            display: none;
+        }
+
+        .pipeline-stage:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-hover);
+            transform: scale(1.05);
+        }
+
+        .stage-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stage-name {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .skill-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255,255,255,0.05);
+        }
+
+        .skill-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-icon {
+            font-size: 2.5rem;
+        }
+
+        .skill-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .skill-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            background: var(--text-primary);
+            color: var(--bg-darker);
+            border-color: var(--text-primary);
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: var(--border);
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 50%;
+            position: relative;
+            margin-bottom: 3rem;
+        }
+
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-left: 50%;
+            padding-right: 0;
+        }
+
+        .timeline-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 2rem;
+            border-radius: 12px;
+            width: 90%;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-card:hover {
+            border-color: var(--border-hover);
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(255,255,255,0.05);
+        }
+
+        .timeline-node {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--text-primary);
+            border-radius: 50%;
+            border: 3px solid var(--bg-darker);
+            z-index: 1;
+        }
+
+        .timeline-date {
+            color: var(--text-secondary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-family: 'Courier New', monospace;
+        }
+
+        .timeline-title {
+            font-size: 1.3rem;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .timeline-company {
+            color: var(--text-muted);
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .achievement-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .achievement-list li {
+            padding: 0.5rem 0 0.5rem 1.5rem;
+            position: relative;
+            color: var(--text-secondary);
+        }
+
+        .achievement-list li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--text-primary);
+        }
+
+        /* Project Showcase */
+        .project-showcase {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            overflow: hidden;
+            margin-top: 3rem;
+        }
+
+        .project-header {
+            background: var(--bg-darker);
+            border-bottom: 1px solid var(--border);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .project-title {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .project-client {
+            color: var(--text-secondary);
+        }
+
+        .project-content {
+            padding: 3rem 2rem;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .metric-box {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .metric-box:hover {
+            border-color: var(--border-hover);
+            transform: scale(1.05);
+        }
+
+        .metric-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--text-primary);
+        }
+
+        .metric-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .tech-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 2rem;
+        }
+
+        .tech-badge {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .tech-badge:hover {
+            background: var(--text-primary);
+            color: var(--bg-darker);
+            border-color: var(--text-primary);
+        }
+
+        /* Achievements */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .achievement-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .achievement-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255,255,255,0.05);
+        }
+
+        .achievement-emoji {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .achievement-name {
+            font-size: 1.2rem;
+            color: var(--text-primary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .achievement-detail {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Certifications */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .cert-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .cert-card::before {
+            content: '✓';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            width: 35px;
+            height: 35px;
+            background: var(--icon-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .cert-card:hover {
+            border-color: var(--border-hover);
+            transform: scale(1.05);
+        }
+
+        .cert-logo {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cert-name {
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .cert-provider {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Contact */
+        .contact-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .contact-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .contact-card:hover {
+            background: var(--text-primary);
+            color: var(--bg-darker);
+            border-color: var(--text-primary);
+            transform: translateY(-5px);
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-detail {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-darker);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-text {
+            color: var(--text-secondary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .pipeline-flow {
+                flex-direction: column;
+            }
+
+            .pipeline-stage::after {
+                content: '↓';
+                top: auto;
+                bottom: -2rem;
+                left: 50%;
+                transform: translateX(-50%);
+                right: auto;
+            }
+
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                padding-left: 80px;
+                padding-right: 0;
+                justify-content: flex-start;
+            }
+
+            .timeline-node {
+                left: 30px;
+            }
+
+            section {
+                padding: 3rem 1rem;
+            }
+        }
+
+        /* Animations */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-bg"></div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="status-badge">
+                <span class="status-dot"></span>
+                <span>Available for Opportunities</span>
+            </div>
+
+            <div class="photo-container">
+                <div class="photo-inner">
+                    <img src="photo-shubham.png" alt="Shubham Sangwan"> 
+                </div>
+            </div>
+
+            <h1>Shubham Sangwan</h1>
+            <p class="tagline">DevOps Engineer | Site Reliability Engineer | Cloud Architect</p>
+
+            <div class="terminal">
+                <div class="terminal-header">
+                    <span class="terminal-dot"></span>
+                    <span class="terminal-dot"></span>
+                    <span class="terminal-dot"></span>
+                </div>
+                <div class="terminal-line"><span class="prompt">$ whoami</span></div>
+                <div class="terminal-line">DevOps Engineer specializing in Kubernetes, CI/CD & Cloud Infrastructure</div>
+                <div class="terminal-line"><span class="prompt">$ cat experience.txt</span></div>
+                <div class="terminal-line">3+ years automating infrastructure | 15+ microservices managed</div>
+                <div class="terminal-line"><span class="prompt">$ kubectl get achievements</span></div>
+                <div class="terminal-line"><span class="success">✓ 40% faster deployments | 99.9% uptime | Top Performer 2024</span></div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-icon">⚡</span>
+                    <div class="stat-value">40%</div>
+                    <div class="stat-label">Deployment Time Reduced</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">📈</span>
+                    <div class="stat-value">99.9%</div>
+                    <div class="stat-label">System Uptime</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">🐳</span>
+                    <div class="stat-value">15+</div>
+                    <div class="stat-label">Microservices Managed</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">💰</span>
+                    <div class="stat-value">20%</div>
+                    <div class="stat-label">Cost Optimized</div>
+                </div>
+            </div>
+
+            <div class="cta-buttons">
+                <a href="#contact" class="btn btn-primary">
+                    <span>📧</span>
+                    <span>Get In Touch</span>
+                </a>
+                <a href="#experience" class="btn btn-outline">
+                    <span>🚀</span>
+                    <span>View My Work</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pipeline -->
+    <section class="fade-up">
+        <h2>My DevOps Pipeline</h2>
+        <p class="section-subtitle">End-to-end automation workflow</p>
+        <div class="pipeline-flow">
+            <div class="pipeline-stage">
+                <div class="stage-icon">💻</div>
+                <div class="stage-name">Code</div>
+            </div>
+            <div class="pipeline-stage">
+                <div class="stage-icon">🔨</div>
+                <div class="stage-name">Build</div>
+            </div>
+            <div class="pipeline-stage">
+                <div class="stage-icon">🧪</div>
+                <div class="stage-name">Test</div>
+            </div>
+            <div class="pipeline-stage">
+                <div class="stage-icon">🚀</div>
+                <div class="stage-name">Deploy</div>
+            </div>
+            <div class="pipeline-stage">
+                <div class="stage-icon">📊</div>
+                <div class="stage-name">Monitor</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="fade-up">
+        <h2>Technical Experience</h2>
+        <p class="section-subtitle">Technologies powering modern infrastructure</p>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <div class="skill-header">
+                    <span class="skill-icon">🐳</span>
+                    <div class="skill-title">Container Orchestration</div>
+                </div>
+                <div class="skill-items">
+                    <span class="skill-tag">Docker</span>
+                    <span class="skill-tag">Kubernetes</span>
+                    <span class="skill-tag">GKE</span>
+                    <span class="skill-tag">EKS</span>
+                    <span class="skill-tag">Helm</span>
+                    <span class="skill-tag">Ingress</span>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-header">
+                    <span class="skill-icon">☁️</span>
+                    <div class="skill-title">Cloud Infrastructure</div>
+                </div>
+                <div class="skill-items">
+                    <span class="skill-tag">AWS Devops</span>
+                    <span class="skill-tag">GCP Devops</span>
+                    <span class="skill-tag">Azure</span>
+                    <span class="skill-tag">AWS Webservice </span>
+                    <span class="skill-tag">Azure DevOps</span>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-header">
+                    <span class="skill-icon">🚀</span>
+                    <div class="skill-title">CI/CD Automation</div>
+                </div>
+                <div class="skill-items">
+                    <span class="skill-tag">Jenkins</span>
+                    <span class="skill-tag">Azure DevOps</span>
+                    <span class="skill-tag">Git</span>
+                    <span class="skill-tag">Ansible</span>
+                    <span class="skill-tag">Terraform</span>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-header">
+                    <span class="skill-icon">📊</span>
+                    <div class="skill-title">Observability</div>
+                </div>
+                <div class="skill-items">
+                    <span class="skill-tag">New Relic</span>
+                    <span class="skill-tag">ELK Stack</span>
+                    <span class="skill-tag">Splunk</span>
+                    <span class="skill-tag">Kibana</span>
+                    <span class="skill-tag">Filebeat</span>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-header">
+                    <span class="skill-icon">🗄️</span>
+                    <div class="skill-title">Databases</div>
+                </div>
+                <div class="skill-items">
+                    <span class="skill-tag">PostgreSQL</span>
+                    <span class="skill-tag">MongoDB</span>
+                    <span class="skill-tag">Replication</span>
+                    <span class="skill-tag">DR</span>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-header">
+                    <span class="skill-icon">🛡️</span>
+                    <div class="skill-title">SRE & Security</div>
+                </div>
+                <div class="skill-items">
+                    <span class="skill-tag">Incident Mgmt</span>
+                    <span class="skill-tag">On-Call</span>
+                    <span class="skill-tag">Azure SSO</span>
+                    <span class="skill-tag">24/7 Support</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="fade-up">
+        <h2>Career Progression at Capgemini</h2>
+        <p class="section-subtitle">3+ years | Client Appreciation | Technical Excellence - Growing through excellence</p>
+        
+        <!-- Company Header Card -->
+        <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 15px; padding: 2rem; margin-bottom: 3rem; text-align: center;">
+            <h3 style="font-size: 2rem; margin-bottom: 0.5rem; font-weight: 700;">CAPGEMINI</h3>
+            <p style="color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 1rem;">Noida, India | Sep 2022 — Present</p>
+            <div style="display: inline-block; background: rgba(16, 185, 129, 0.1); border: 1px solid var(--icon-green); color: var(--icon-green); padding: 0.5rem 1.5rem; border-radius: 20px; font-weight: 600;">
+                🚀 3+ Years | Technical Excellence | Client Appreciation
+            </div>
+            <p style="color: var(--text-secondary); margin-top: 1.5rem; font-style: italic;">
+                <strong style="color: var(--text-primary);">Project:</strong> CXIM - Network Device Inventory Management System<br>
+                <strong style="color: var(--text-primary);">Client:</strong> Cox Communications (Major US Telecommunications Provider)
+            </p>
+        </div>
+
+        <div class="timeline">
+            <!-- Role 3: Associate Consultant (Current) -->
+            <div class="timeline-item">
+                <div class="timeline-node" style="background: linear-gradient(135deg, var(--icon-green), var(--icon-cyan)); box-shadow: 0 0 20px var(--icon-green);"></div>
+                <div class="timeline-card" style="border-left: 3px solid var(--icon-green);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap;">
+                        <div>
+                            <div style="display: inline-block; background: rgba(16, 185, 129, 0.1); border: 1px solid var(--icon-green); color: var(--icon-green); padding: 0.25rem 0.75rem; border-radius: 15px; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.5rem;">
+                                ⭐ CURRENT ROLE
+                            </div>
+                            <div class="timeline-date">[ Sep 2025 — Present ]</div>
+                            <h3 class="timeline-title" style="font-size: 1.5rem;">Associate Consultant</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.25rem;">Promoted for exceptional technical leadership and delivery excellence</p>
+                        </div>
+                    </div>
+                    <ul class="achievement-list">
+                        <li>Leading end-to-end infrastructure architecture and DevOps strategy</li>
+                        <li>Mentoring team of 3 junior DevOps engineers and driving best practices</li>
+                        <li>Architecting cloud migration and modernization initiatives</li>
+                        <li>Representing team in client meetings and technical discussions</li>
+                        <li>Driving cost optimization strategies reducing cloud spend by 20%</li>
+                        <li>Spearheading automation initiatives across the platform</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Role 2: Senior Analyst -->
+            <div class="timeline-item">
+                <div class="timeline-node" style="background: linear-gradient(135deg, var(--icon-blue), var(--icon-purple));"></div>
+                <div class="timeline-card" style="border-left: 3px solid var(--icon-blue);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap;">
+                        <div>
+                            <div class="timeline-date">[ Sep 2024 — Sept 2025 ]</div>
+                            <h3 class="timeline-title" style="font-size: 1.5rem;">Senior Analyst</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.25rem;">Promoted for outstanding performance and technical expertise</p>
+                        </div>
+                    </div>
+                    <ul class="achievement-list">
+                        <li>Architected CI/CD pipelines reducing deployment time by 40% (2hr → 72min)</li>
+                        <li>Implemented comprehensive monitoring with ELK Stack (50GB+ daily logs)</li>
+                        <li>Configured New Relic APM reducing MTTR by 15%</li>
+                        <li>Designed disaster recovery strategy with automated database replication</li>
+                        <li>Led Azure SSO migration during critical production incident (4h resolution)</li>
+                        <li>Achieved zero production rollback incidents across all deployments</li>
+                        <li>Received Top Performance Rating & Client Appreciation Letter (Dec 2024)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Role 1: Analyst -->
+            <div class="timeline-item">
+                <div class="timeline-node" style="background: linear-gradient(135deg, var(--icon-purple), var(--icon-pink));"></div>
+                <div class="timeline-card" style="border-left: 3px solid var(--icon-purple);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap;">
+                        <div>
+                            <div style="display: inline-block; background: rgba(139, 92, 246, 0.1); border: 1px solid var(--icon-purple); color: var(--icon-purple); padding: 0.25rem 0.75rem; border-radius: 15px; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.5rem;">
+                                🎯 STARTING ROLE
+                            </div>
+                            <div class="timeline-date">[ Sep 2022 — sept 2024 ]</div>
+                            <h3 class="timeline-title" style="font-size: 1.5rem;">Analyst</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.25rem;">Foundation year - Building expertise and delivering impact</p>
+                        </div>
+                    </div>
+                    <ul class="achievement-list">
+                        <li>Managed 15+ microservices on Google Kubernetes Engine (GKE)</li>
+                        <li>Maintained 99.9% uptime for critical telecommunications infrastructure</li>
+                        <li>Automated Kubernetes deployment workflows using Ansible (50% effort reduction)</li>
+                        <li>Deployed and maintained containerized applications on AWS EC2 and EKS</li>
+                        <li>Collaborated with cross-functional teams using Agile/Scrum methodology</li>
+                        <li>Participated in on-call rotation for 24/7 production support</li>
+                        <li>Implemented monitoring dashboards for real-time system visibility</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Journey Summary Card -->
+        <div style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(59, 130, 246, 0.05)); border: 1px solid var(--border); border-radius: 15px; padding: 2rem; margin-top: 3rem; text-align: center;">
+            <h3 style="font-size: 1.5rem; margin-bottom: 1rem; font-weight: 700;">📊 Career Growth Metrics</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-top: 2rem;">
+                <div>
+                    <div style="font-size: 2.5rem; font-weight: bold; color: var(--text-primary); margin-bottom: 0.5rem;">3 Years</div>
+                    <div style="color: var(--text-secondary); font-size: 0.9rem;">Same Company</div>
+                </div>
+                <div>
+                    <div style="font-size: 2.5rem; font-weight: bold; color: var(--text-primary); margin-bottom: 0.5rem;">3 Roles</div>
+                    <div style="color: var(--text-secondary); font-size: 0.9rem;">Career Progression</div>
+                </div>
+                <div>
+                    <div style="font-size: 2.5rem; font-weight: bold; color: var(--text-primary); margin-bottom: 0.5rem;">1 Project</div>
+                    <div style="color: var(--text-secondary); font-size: 0.9rem;">Deep Expertise</div>
+                </div>
+                <div>
+                    <div style="font-size: 2.5rem; font-weight: bold; color: var(--text-primary); margin-bottom: 0.5rem;">100%</div>
+                    <div style="color: var(--text-secondary); font-size: 0.9rem;">Client Retention</div>
+                </div>
+            </div>
+            <p style="color: var(--text-secondary); margin-top: 2rem; font-style: italic; line-height: 1.8;">
+                "Consistent promotions demonstrate strong technical skills, leadership potential, and 
+                unwavering commitment to delivering exceptional results. Three years on the same project 
+                showcases deep domain expertise and trusted partnership with the client."
+            </p>
+        </div>
+    </section>
+
+    <!-- Project -->
+    <section id="projects" class="fade-up">
+        <h2>Featured Infrastructure Project</h2>
+        <p class="section-subtitle">Real-world DevOps excellence</p>
+        
+        <div class="project-showcase">
+            <div class="project-header">
+                <h3 class="project-title">🚀 CXIM - Cloud-Native Infrastructure</h3>
+                <p class="project-client">Cox Communications | Telecommunications</p>
+            </div>
+            <div class="project-content">
+                <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 2rem;">
+                    Designed and managed complete infrastructure for a mission-critical network device inventory 
+                    management system serving 24/7 telecommunications operations. Implemented end-to-end automation, 
+                    observability, and reliability engineering practices.
+                </p>
+
+                <h4 style="color: var(--text-primary); margin-bottom: 1rem;">📊 Impact Metrics</h4>
+                <div class="metrics-grid">
+                    <div class="metric-box">
+                        <div class="metric-number">40%</div>
+                        <div class="metric-desc">Faster Deployments<br>(2h → 72min)</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-number">99.9%</div>
+                        <div class="metric-desc">Uptime Maintained</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-number">50GB+</div>
+                        <div class="metric-desc">Daily Logs Processed</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-number">15%</div>
+                        <div class="metric-desc">Faster Issue Resolution</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-number">20%</div>
+                        <div class="metric-desc">Cost Reduction</div>
+                    </div>
+                </div>
+
+                <h4 style="color: var(--text-primary); margin: 2rem 0 1rem;">🛠️ Technology Stack</h4>
+                <div class="tech-badges">
+                    <span class="tech-badge">Kubernetes (GKE)</span>
+                    <span class="tech-badge">Jenkins</span>
+                    <span class="tech-badge">Helm Charts</span>
+                    <span class="tech-badge">Docker</span>
+                    <span class="tech-badge">Ansible</span>
+                    <span class="tech-badge">Terraform</span>
+                    <span class="tech-badge">ELK Stack</span>
+                    <span class="tech-badge">New Relic APM</span>
+                    <span class="tech-badge">PostgreSQL</span>
+                    <span class="tech-badge">MongoDB</span>
+                    <span class="tech-badge">Azure SSO</span>
+                    <span class="tech-badge">AWS EC2</span>
+                    <span class="tech-badge">Git</span>
+                </div>
+
+                <h4 style="color: var(--text-primary); margin: 2rem 0 1rem;">✨ Key Achievements</h4>
+                <ul class="achievement-list">
+                    <li>Designed CI/CD pipelines using Jenkins Declarative Pipelines and Helm Charts</li>
+                    <li>Deployed centralized logging with ELK Stack for real-time troubleshooting</li>
+                    <li>Implemented comprehensive monitoring with New Relic APM and custom dashboards</li>
+                    <li>Automated disaster recovery with database replication (RPO < 24h)</li>
+                    <li>Migrated authentication to Azure SSO during critical production incident (4h)</li>
+                    <li>Maintained zero production rollback incidents through robust testing</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements -->
+    <section id="achievements" class="fade-up">
+        <h2>Milestones & Recognition</h2>
+        <p class="section-subtitle">Measurable impact and achievements</p>
+        <div class="achievements-grid">
+            <div class="achievement-card">
+                <div class="achievement-emoji">🏆</div>
+                <h3 class="achievement-name">Top Performer 2024</h3>
+                <p class="achievement-detail">Highest performance rating from Capgemini for exceptional contributions</p>
+            </div>
+
+            <div class="achievement-card">
+                <div class="achievement-emoji">⚡</div>
+                <h3 class="achievement-name">40% Faster Deployments</h3>
+                <p class="achievement-detail">Reduced deployment time from 2 hours to 72 minutes through automation</p>
+            </div>
+
+            <div class="achievement-card">
+                <div class="achievement-emoji">📈</div>
+                <h3 class="achievement-name">99.9% Uptime</h3>
+                <p class="achievement-detail">Maintained exceptional reliability for critical telecom infrastructure</p>
+            </div>
+
+            <div class="achievement-card">
+                <div class="achievement-emoji">💰</div>
+                <h3 class="achievement-name">20% Cost Savings</h3>
+                <p class="achievement-detail">Optimized cloud resources reducing operational expenses significantly</p>
+            </div>
+
+            <div class="achievement-card">
+                <div class="achievement-emoji">📧</div>
+                <h3 class="achievement-name">Client Appreciation</h3>
+                <p class="achievement-detail">Recognition letter from Cox Communications for operational excellence</p>
+            </div>
+
+            <div class="achievement-card">
+                <div class="achievement-emoji">🚀</div>
+                <h3 class="achievement-name">Minimal Rollbacks</h3>
+                <p class="achievement-detail">Perfect deployment record across all production releases</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications -->
+    <section id="certifications" class="fade-up">
+        <h2>Certifications</h2>
+        <p class="section-subtitle">Validated cloud and DevOps expertise</p>
+        <div class="cert-grid">
+            <div class="cert-card">
+                <div class="cert-logo">☁️</div>
+                <h3 class="cert-name">Microsoft Azure Developer Associate</h3>
+                <p class="cert-provider">Microsoft</p>
+            </div>
+
+            <div class="cert-card">
+                <div class="cert-logo">🔷</div>
+                <h3 class="cert-name">Azure Fundamentals (AZ-900)</h3>
+                <p class="cert-provider">Microsoft</p>
+            </div>
+
+            <div class="cert-card">
+                <div class="cert-logo">📊</div>
+                <h3 class="cert-name">Google Cloud Digital Leader</h3>
+                <p class="cert-provider">Google Cloud</p>
+            </div>
+
+            <div class="cert-card">
+                <div class="cert-logo">☁️</div>
+                <h3 class="cert-name">AWS Cloud Practitioner</h3>
+                <p class="cert-provider">Amazon Web Services</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="fade-up">
+        <div class="contact-section">
+            <h2>Let's Build Something Amazing</h2>
+            <p class="section-subtitle">Open to DevOps opportunities | Remote & Hybrid | Immediate Joiner</p>
+            <div class="contact-grid">
+                <a href="mailto:sangwan.shubham10@gmail.com" class="contact-card">
+                    <div class="contact-icon">📧</div>
+                    <div class="contact-label">Email</div>
+                    <div class="contact-detail">sangwan.shubham10@gmail.com</div>
+                </a>
+                <a href="https://linkedin.com/in/shubham-sangwan" target="_blank" class="contact-card">
+                    <div class="contact-icon">💼</div>
+                    <div class="contact-label">LinkedIn</div>
+                    <div class="contact-detail">Connect with me</div>
+                </a>
+                <a href="https://github.com/shubhamsangwan" target="_blank" class="contact-card">
+                    <div class="contact-icon">💻</div>
+                    <div class="contact-label">GitHub</div>
+                    <div class="contact-detail">View my code</div>
+                </a>
+                <a href="tel:9871678396" class="contact-card">
+                    <div class="contact-icon">📱</div>
+                    <div class="contact-label">Phone</div>
+                    <div class="contact-detail">+91 9871678396</div>
+                </a>
+            </div>
+            <div style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border);">
+                <p style="font-size: 1.1rem; margin-bottom: 0.5rem;">📍 Noida, India</p>
+                <p style="font-size: 0.9rem; color: var(--text-secondary);">Available for immediate joining | Remote-friendly</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p class="footer-text">&copy; 2025 Shubham Sangwan | DevOps Engineer</p>
+        <p class="footer-text" style="margin-top: 0.5rem; font-style: italic;">"Automating infrastructure, one pipeline at a time" 🚀</p>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href'))?.scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Intersection Observer for fade-up animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -100px 0px' });
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        // Animate stat values
+        const animateValue = (el, start, end, duration, suffix = '') => {
+            let startTime = null;
+            const step = (timestamp) => {
+                if (!startTime) startTime = timestamp;
+                const progress = Math.min((timestamp - startTime) / duration, 1);
+                const value = Math.floor(progress * (end - start) + start);
+                el.textContent = value + suffix;
+                if (progress < 1) window.requestAnimationFrame(step);
+            };
+            window.requestAnimationFrame(step);
+        };
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    document.querySelectorAll('.stat-value').forEach(stat => {
+                        const text = stat.textContent;
+                        if (text.includes('%')) {
+                            animateValue(stat, 0, parseInt(text), 2000, '%');
+                        } else if (text.includes('+')) {
+                            animateValue(stat, 0, parseInt(text), 2000, '+');
+                        }
+                    });
+                    statsObserver.disconnect();
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelector('.stats-grid')?.let(el => statsObserver.observe(el)) || 
+        document.querySelector('.stats-grid') && statsObserver.observe(document.querySelector('.stats-grid'));
+    </script>
+</body>
+</html>
